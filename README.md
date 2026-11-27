@@ -3,6 +3,9 @@
 課題の締切と作業時間を整理し、次に取り組む課題を選ぶためのサーバーサイドWebアプリです。
 Webアプリケーション開発3の最終課題として制作しました。
 
+- Webアプリ: https://kadai-navi.onrender.com/
+- GitHub: https://github.com/kim-haru/kadai-navi
+
 ## 機能
 
 - 課題名・授業名・締切・想定作業時間・メモの登録、編集、削除
@@ -72,7 +75,7 @@ npm test
 - 環境変数: `NODE_ENV=production`、`DATABASE_URL=PostgreSQLの接続URL`
 - Health Check Path: `/health`
 
-PrismaのCLIはビルド時だけ使用し、公開時には開発用パッケージを取り除きます。
+PrismaのCLIは、テーブルとクライアントを用意するためにビルド時に使用します。
 新規環境をまとめて用意するための`render.yaml`も同梱しています。
 
 ## 保存について
