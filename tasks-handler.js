@@ -123,6 +123,10 @@ async function handle(req, res, url) {
   }
   if (match) {
     const id = Number(match[1]);
+    if (id > 2147483647) {
+      util.message(res, 404, '課題が見つかりません', '課題一覧から操作してください。');
+      return;
+    }
     // 番号だけで検索せず、自分の課題であることも確認する。
     const task = await prisma.task.findFirst({ where: { id, visitorId: visitor.id } });
     if (!task) {

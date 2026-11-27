@@ -8,12 +8,14 @@
     "start": "node --env-file-if-exists=.env index.js",
     "build": "prisma generate",
     "db:push": "prisma db push",
-    "test": "node --test test/app.test.js"
+    "test": "node --env-file-if-exists=.env --test test/app.test.js"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",
     "cookies": "0.9.1",
-    "prisma": "6.19.0",
     "pug": "3.0.3"
+  },
+  "devDependencies": {
+    "prisma": "6.19.0"
   }
 }
