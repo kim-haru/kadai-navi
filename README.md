@@ -3,6 +3,8 @@
 課題の締切と作業時間を整理し、次に取り組む課題を選ぶためのサーバーサイドWebアプリです。
 Webアプリケーション開発3の最終課題として制作しました。
 
+会員登録なしで利用でき、同じブラウザで課題を管理できます。別のブラウザや端末へのデータ引き継ぎには対応していません。
+
 - Webアプリ: https://kadai-navi.onrender.com/
 - GitHub: https://github.com/kim-haru/kadai-navi
 
