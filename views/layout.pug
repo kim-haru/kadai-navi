@@ -1,0 +1,20 @@
+doctype html
+html(lang='ja')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    meta(name='description' content='課題の締切と作業時間を整理する、シンプルな課題管理アプリ。')
+    title #{pageTitle} | 課題ナビ
+    link(rel='stylesheet' href='/style.css')
+  body
+    header.header
+      .header-inner
+        a.brand(href='/') 課題ナビ
+        nav(aria-label='メインメニュー')
+          a(href='/') 課題一覧
+          a(href='/help') 使い方
+    main
+      block content
+    footer
+      p このブラウザの課題を保存しています。
+      p Cookieを削除すると、保存した課題にアクセスできなくなります。

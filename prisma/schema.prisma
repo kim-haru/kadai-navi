@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Cookieの番号と照合する、ブラウザごとの利用者情報
+model Visitor {
+  id        String @id
+  csrfToken String
+  tasks     Task[]
+}
+
+model Task {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(100)
+  course    String   @db.VarChar(100)
+  // YYYY-MM-DD形式なら、文字列のまま締切順に並べられる
+  dueDate   String   @db.VarChar(10)
+  minutes   Int
+  memo      String   @default("") @db.VarChar(1000)
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+  visitorId String
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+
+  @@index([visitorId, dueDate])
+}

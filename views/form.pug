@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  a.back(href='/') 課題一覧に戻る
+  h1= pageTitle
+  p.subtext メモ以外は必須です。
+  if error
+    p.error(role='alert')= error
+  form.editor(method='post' action=action)
+    input(type='hidden' name='csrfToken' value=csrfToken)
+    .field
+      label(for='title') 課題名
+      input#title(type='text' name='title' value=task.title maxlength='100' required placeholder='例：第5回のレポート')
+    .field
+      label(for='course') 授業名
+      input#course(type='text' name='course' value=task.course maxlength='100' required placeholder='例：Webアプリケーション開発3')
+    .form-row
+      .field
+        label(for='dueDate') 締切
+        input#dueDate(type='date' name='dueDate' value=task.dueDate min='2000-01-01' max='2099-12-31' required)
+      .field
+        label(for='minutes') 想定作業時間（分）
+        input#minutes(type='number' name='minutes' value=task.minutes min='1' max='10080' step='1' required)
+    .field
+      label(for='memo') メモ（任意）
+      textarea#memo(name='memo' rows='4' maxlength='1000' placeholder='提出方法や、やることなど')= task.memo
+    .task-actions
+      button.button.primary(type='submit')= action === '/tasks/new' ? '登録する' : '変更を保存'
+      a(href='/') キャンセル

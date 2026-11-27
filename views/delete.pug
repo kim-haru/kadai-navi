@@ -1,0 +1,12 @@
+extends layout
+
+block content
+  h1 課題を削除しますか？
+  .notice
+    h2= task.title
+    p #{task.course} ・ 締切 #{task.dueDate.replaceAll('-', '/')}
+    p 削除した課題は元に戻せません。
+  form.task-actions(method='post' action='/tasks/' + task.id + '/delete')
+    input(type='hidden' name='csrfToken' value=csrfToken)
+    button.button.danger(type='submit') 削除する
+    a(href='/') キャンセル

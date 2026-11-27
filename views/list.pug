@@ -1,0 +1,54 @@
+extends layout
+
+block content
+  .page-heading
+    div
+      p.eyebrow 締切を整理して、ひとつずつ。
+      h1 課題一覧
+      p.subtext #{today.replaceAll('-', '/')} ・ 未完了 #{pendingCount}件 / 作業時間 合計 #{remainingMinutes}分
+    a.button.primary(href='/tasks/new') ＋ 課題を追加
+  form.filters(method='get' action='/')
+    .field
+      label(for='status') 表示する課題
+      select#status(name='status')
+        option(value='pending' selected=status === 'pending') 未完了
+        option(value='completed' selected=status === 'completed') 完了済み
+        option(value='all' selected=status === 'all') すべて
+    .field
+      label(for='time') 今使える時間
+      select#time(name='time')
+        option(value='' selected=time === '') 指定なし
+        option(value='30' selected=time === '30') 30分以内
+        option(value='60' selected=time === '60') 60分以内
+    button.button(type='submit') 絞り込む
+  .list-heading
+    h2 締切が近い順
+    span.subtext #{tasks.length}件
+  if tasks.length === 0
+    .empty
+      if totalCount === 0
+        h2 最初の課題を追加しましょう
+        p 課題名・締切・作業時間を登録すると、ここに表示されます。
+        a.button.primary(href='/tasks/new') 課題を追加
+      else
+        h2 該当する課題はありません
+        p 表示する課題や時間の条件を変更してください。
+        a(href='/?status=all') すべての課題を見る
+  each task in tasks
+    article.task(class=task.completed ? 'completed' : '')
+      .task-top
+        span.badge(class=task.urgent ? 'urgent' : '')= task.dueLabel
+        span.course= task.course
+      h2= task.title
+      p.task-meta
+        span 締切 #{task.dueDate.replaceAll('-', '/')}
+        span 作業時間 #{task.minutes}分
+      if task.memo
+        p.memo= task.memo
+      .task-actions
+        form(method='post' action='/tasks/' + task.id + '/complete')
+          input(type='hidden' name='csrfToken' value=csrfToken)
+          input(type='hidden' name='completed' value=task.completed ? 'false' : 'true')
+          button.button(type='submit')= task.completed ? '未完了に戻す' : '完了にする'
+        a(href='/tasks/' + task.id + '/edit') 編集
+        a.delete-link(href='/tasks/' + task.id + '/delete') 削除

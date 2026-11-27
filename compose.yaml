@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    ports:
+      - "127.0.0.1:54329:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: kadai_navi
+    volumes:
+      - kadai_data:/var/lib/postgresql/data
+volumes:
+  kadai_data:

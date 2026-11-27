@@ -1,0 +1,19 @@
+{
+  "name": "kadai-navi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.jsとPugで作る、課題の締切管理アプリ",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.js",
+    "build": "prisma generate",
+    "db:push": "prisma db push",
+    "test": "node --test test/app.test.js"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "cookies": "0.9.1",
+    "prisma": "6.19.0",
+    "pug": "3.0.3"
+  }
+}
